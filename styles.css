@@ -179,3 +179,64 @@ code { background: #f0e6d6; padding: 1px 4px; border-radius: 3px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Locked workbook fields and primary Q4 input hierarchy */
+.field input[readonly], .field select:disabled {
+  background: #f0f3f4;
+  color: #536872;
+  border-color: #d7e0e3;
+  cursor: not-allowed;
+  opacity: 1;
+}
+.field input[readonly] { box-shadow: inset 3px 0 0 #a9bac1; }
+.field select:disabled { -webkit-text-fill-color: #536872; }
+.focus-panel {
+  border: 2px solid #89d329;
+  background: linear-gradient(180deg, #fbfff6 0%, #ffffff 100%);
+  box-shadow: 0 8px 24px rgba(37, 83, 15, .07);
+  padding: 22px;
+}
+.focus-panel .panel-heading h3 { font-size: 17px; }
+.focus-panel .field input {
+  height: 48px;
+  border: 1.5px solid #9acb6b;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.focus-panel .field input:focus {
+  border-color: #4f8b1e;
+  outline: 3px solid rgba(137, 211, 41, .2);
+}
+.focus-panel .group-inputs { border-top-color: #dcebcf; }
+.view { padding-top: 22px; }
+@media (max-width: 760px) {
+  .focus-panel { padding: 17px 15px; }
+}
+
+/* PO planning tables */
+.po-table-wrap { margin-top: 14px; }
+.po-table { width: 100%; min-width: 490px; border-collapse: collapse; font-size: 11px; }
+.po-table th, .po-table td { padding: 9px 10px; border-bottom: 1px solid #e7ecee; text-align: right; white-space: nowrap; }
+.po-table th:first-child, .po-table td:first-child { text-align: left; }
+.po-table thead tr:first-child th { background: #10384f; color: #fff; text-align: left; font-size: 10px; letter-spacing: .08em; }
+.po-table thead tr:nth-child(2) th { background: #eaf1f3; color: #294854; font-size: 10px; }
+.po-table .po-group-row th { background: #f0f5e9; color: #31551b; font-size: 10px; text-transform: uppercase; }
+.po-table .po-group-row td { background: #f0f5e9; color: #31551b; font-weight: 800; }
+.po-box-input { width: 76px; min-height: 36px; padding: 6px 8px; border: 1px solid #9acb6b; border-radius: 6px; background: #fff; color: #10384f; text-align: right; font: inherit; font-weight: 800; }
+.po-box-input:focus { outline: 3px solid rgba(137,211,41,.22); border-color: #4f8b1e; }
+.po-row-total { font-weight: 800; color: #10384f; }
+.po-table tfoot th { background: #eaf4df; color: #234715; font-size: 11px; font-weight: 900; }
+.barcode-table-wrap { border-color: #d9e0e3; }
+.barcode-table-wrap .po-table { color: #687980; }
+.barcode-table-wrap .po-table .po-group-row th { background: #eef1f2; color: #596a70; }
+.barcode-table-wrap .po-table thead tr:first-child th { background: #53666d; }
+.barcode-table-wrap .po-table tfoot th { background: #edf1f2; color: #43565d; }
+.total-line { border-top: 1px solid #cbd8dc; margin-top: 8px; padding-top: 12px; }
+.total-line strong { color: #2f7110; font-size: 18px; }
+@media (max-width: 480px) {
+  .po-table { font-size: 10px; }
+  .po-table th, .po-table td { padding: 8px 7px; }
+  .po-box-input { width: 66px; }
+}
