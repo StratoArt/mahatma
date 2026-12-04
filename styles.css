@@ -224,7 +224,7 @@ code { background: #f0e6d6; padding: 1px 4px; border-radius: 3px; }
 .po-table thead tr:nth-child(2) th { background: #eaf1f3; color: #294854; font-size: 10px; }
 .po-table .po-group-row th { background: #f0f5e9; color: #31551b; font-size: 10px; text-transform: uppercase; }
 .po-table .po-group-row td { background: #f0f5e9; color: #31551b; font-weight: 800; }
-.po-box-input { width: 76px; min-height: 36px; padding: 6px 8px; border: 1px solid #9acb6b; border-radius: 6px; background: #fff; color: #10384f; text-align: right; font: inherit; font-weight: 800; }
+.po-box-input { width: 76px; min-height: 44px; padding: 6px 8px; border: 1px solid #9acb6b; border-radius: 6px; background: #fff; color: #10384f; text-align: right; font: inherit; font-weight: 800; }
 .po-box-input:focus { outline: 3px solid rgba(137,211,41,.22); border-color: #4f8b1e; }
 .po-row-total { font-weight: 800; color: #10384f; }
 .po-table tfoot th { background: #eaf4df; color: #234715; font-size: 11px; font-weight: 900; }
@@ -240,3 +240,36 @@ code { background: #f0e6d6; padding: 1px 4px; border-radius: 3px; }
   .po-table th, .po-table td { padding: 8px 7px; }
   .po-box-input { width: 66px; }
 }
+
+.po-combined-summary {
+  display: grid;
+  gap: 9px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid #dce7ed;
+  border-radius: 12px;
+  background: #f5f9fb;
+}
+.po-combined-summary > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+.po-combined-summary span { color: #526775; }
+.po-combined-summary strong { color: #10384f; font-variant-numeric: tabular-nums; }
+.po-combined-summary .po-combined-total {
+  margin-top: 3px;
+  padding-top: 11px;
+  border-top: 1px solid #cbdbe4;
+  font-weight: 800;
+}
+.po-combined-summary .po-combined-total strong { color: #087b43; font-size: 1.15rem; }
+.po-combined-summary p { margin: 0; color: #647783; font-size: 0.78rem; line-height: 1.5; }
+@media (max-width: 520px) {
+  .po-combined-summary { padding: 12px; }
+  .po-combined-summary > div { font-size: 0.82rem; }
+}
+
+

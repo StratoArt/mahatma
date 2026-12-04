@@ -10,11 +10,25 @@ const planPoProducts = [
 ];
 
 const barcodeReadyProducts = [
-  ["AMBITION 1 LT",175,12],["AMBITION 500 ML",225,10],["NATIVO 50 GR",35,70],["VAYEGO 100 ML",2,90],
-  ["DECIS 500 ML",10,30],["DECIS 250 ML",10,30],["DECIS 100 ML",10,30],["DECIS 50 ML",10,15],["FOLICUR WP 250 GR",10,60],
-  ["RUMPAS 250 ML",20,40],["RUMPAS 100 ML",20,40],["BULDOK 100 ML",5,30],["TRIVIA 200 WP",15,40],["ETHREL 100 ML",10,40],
-  ["ANTRACOL 1 KG",100,12],["ANTRACOL 500 GR",90,10],["ANTRACOL 250 GR",30,10]
+  { id: "ambition1", group: "focus", product: "AMBITION 1 LT", boxes: 175, point: 12, field: "qAmbition" },
+  { id: "ambition500", group: "focus", product: "AMBITION 500 ML", boxes: 225, point: 10, field: "qAmbition" },
+  { id: "nativo50", group: "focus", product: "NATIVO 50 GR", boxes: 35, point: 70, field: "qNativo" },
+  { id: "vayego100", group: "focus", product: "VAYEGO 100 ML", boxes: 2, point: 90, field: "qVayego" },
+  { id: "decis500", group: "a", product: "DECIS 500 ML", boxes: 10, point: 30, field: "groupAOther" },
+  { id: "decis250", group: "a", product: "DECIS 250 ML", boxes: 10, point: 30, field: "groupAOther" },
+  { id: "decis100", group: "a", product: "DECIS 100 ML", boxes: 10, point: 30, field: "groupAOther" },
+  { id: "decis50", group: "a", product: "DECIS 50 ML", boxes: 10, point: 15, field: "groupAOther" },
+  { id: "folicur250", group: "a", product: "FOLICUR WP 250 GR", boxes: 10, point: 60, field: "groupAOther" },
+  { id: "rumpas250", group: "b", product: "RUMPAS 250 ML", boxes: 20, point: 40, field: "groupB" },
+  { id: "rumpas100", group: "b", product: "RUMPAS 100 ML", boxes: 20, point: 40, field: "groupB" },
+  { id: "buldok100", group: "b", product: "BULDOK 100 ML", boxes: 5, point: 30, field: "groupB" },
+  { id: "trivia200", group: "b", product: "TRIVIA 200 WP", boxes: 15, point: 40, field: "groupB" },
+  { id: "ethrel100", group: "b", product: "ETHREL 100 ML", boxes: 10, point: 40, field: "groupB" },
+  { id: "antracol1k", group: "c", product: "ANTRACOL 1 KG", boxes: 100, point: 12, field: "groupC" },
+  { id: "antracol500", group: "c", product: "ANTRACOL 500 GR", boxes: 90, point: 10, field: "groupC" },
+  { id: "antracol250", group: "c", product: "ANTRACOL 250 GR", boxes: 30, point: 10, field: "groupC" }
 ];
+const defaultBarcodeBoxes = Object.fromEntries(barcodeReadyProducts.map(item => [item.id, item.boxes]));
 
 const workbookExample = {
   id: "ID01683",
@@ -43,7 +57,8 @@ const workbookExample = {
   groupAOther: 2850,
   groupB: 2400,
   groupC: 8950,
-  planPO: Object.fromEntries(planPoProducts.map(item => [item.id, item.boxes]))
+  planPO: Object.fromEntries(planPoProducts.map(item => [item.id, item.boxes])),
+  barcodeReady: { ...defaultBarcodeBoxes }
 };
 
 const blankRetailer = () => ({
@@ -53,7 +68,8 @@ const blankRetailer = () => ({
   rebVayego: "Sudah Transaksi", rebPrevicur: "Sudah Transaksi",
   qAmbition: 0, qCouncil: 0, qNativo: 0, qVayego: 0, qPrevicur: 0,
   groupAOther: 0, groupB: 0, groupC: 0,
-  planPO: Object.fromEntries(planPoProducts.map(item => [item.id, 0]))
+  planPO: Object.fromEntries(planPoProducts.map(item => [item.id, 0])),
+  barcodeReady: { ...defaultBarcodeBoxes }
 });
 
 const numberFields = new Set([
@@ -69,7 +85,7 @@ function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (saved && Array.isArray(saved.retailers) && saved.retailers.length) {
-      saved.retailers = saved.retailers.map(item => ({ ...item, planPO: item.planPO || Object.fromEntries(planPoProducts.map(product => [product.id, 0])) }));
+      saved.retailers = saved.retailers.map(item => ({ ...item, planPO: item.planPO || Object.fromEntries(planPoProducts.map(product => [product.id, 0])), barcodeReady: { ...defaultBarcodeBoxes, ...(item.barcodeReady || {}) } }));
       return saved;
     }
   } catch (error) {
@@ -108,6 +124,23 @@ function applyPlanPo(data) {
   return totals;
 }
 
+function getBarcodeTotals(data = activeRetailer()) {
+  const totals = { focus: 0, ambition: 0, nativo: 0, vayego: 0, a: 0, b: 0, c: 0 };
+  barcodeReadyProducts.forEach(item => {
+    const boxes = Math.max(0, Number(data.barcodeReady?.[item.id] ?? item.boxes) || 0);
+    const points = boxes * item.point;
+    totals[item.group] += points;
+    if (item.field === "qAmbition") totals.ambition += points;
+    else if (item.field === "qNativo") totals.nativo += points;
+    else if (item.field === "qVayego") totals.vayego += points;
+  });
+  return totals;
+}
+
+function getPlanPoTotal(data) {
+  return planPoProducts.reduce((sum, product) => sum + (Number(data.planPO?.[product.id]) || 0) * product.point, 0);
+}
+
 function renderPoTables() {
   const data = activeRetailer();
   const planBody = document.getElementById("planPoRows");
@@ -137,15 +170,27 @@ function renderPoTables() {
   });
   const barcodeBody = document.getElementById("barcodeRows");
   barcodeBody.replaceChildren();
-  const headings = ["GROUP A PRODUK FOKUS", "OTHER GROUP A", "OTHER GROUP B", "OTHER GROUP C"];
-  const groups = [barcodeReadyProducts.slice(0,4), barcodeReadyProducts.slice(4,9), barcodeReadyProducts.slice(9,14), barcodeReadyProducts.slice(14)];
-  groups.forEach((items, index) => {
+  const headings = { focus: "GROUP A PRODUK FOKUS", a: "OTHER GROUP A", b: "OTHER GROUP B", c: "OTHER GROUP C" };
+  ["focus", "a", "b", "c"].forEach(group => {
+    const items = barcodeReadyProducts.filter(item => item.group === group);
     const groupRow = document.createElement("tr"); groupRow.className = "po-group-row";
-    const heading = document.createElement("th"); heading.colSpan = 4; heading.textContent = headings[index]; groupRow.append(heading); barcodeBody.append(groupRow);
-    items.forEach(([product, boxes, point]) => {
+    const heading = document.createElement("th"); heading.colSpan = 3; heading.textContent = headings[group];
+    const groupTotal = document.createElement("td"); groupTotal.dataset.barcodeGroupTotal = group;
+    groupTotal.textContent = fmt(items.reduce((sum, item) => sum + (Number(data.barcodeReady?.[item.id] ?? item.boxes) || 0) * item.point, 0));
+    groupRow.append(heading, groupTotal); barcodeBody.append(groupRow);
+    items.forEach(item => {
       const row = document.createElement("tr");
-      [product, fmt(boxes), fmt(point), fmt(boxes*point)].forEach((value, i) => { const cell = document.createElement("td"); cell.textContent = value; row.append(cell); });
-      barcodeBody.append(row);
+      const name = document.createElement("td"); name.textContent = item.product;
+      const boxCell = document.createElement("td");
+      const boxInput = document.createElement("input"); boxInput.type = "number"; boxInput.min = "0"; boxInput.step = "1";
+      boxInput.inputMode = "numeric"; boxInput.className = "po-box-input barcode-box-input"; boxInput.dataset.barcodeBox = item.id;
+      boxInput.value = data.barcodeReady?.[item.id] ?? item.boxes; boxInput.setAttribute("aria-label", `BOX BARCODE READY ${item.product}`);
+      boxInput.addEventListener("input", event => updateBarcodeBox(event, item));
+      boxCell.append(boxInput);
+      const point = document.createElement("td"); point.textContent = fmt(item.point);
+      const total = document.createElement("td"); total.className = "po-row-total"; total.dataset.barcodeTotal = item.id;
+      total.textContent = fmt((Number(boxInput.value) || 0) * item.point);
+      row.append(name, boxCell, point, total); barcodeBody.append(row);
     });
   });
   updatePlanPoTotals();
@@ -163,22 +208,47 @@ function updatePoBox(event, product) {
   renderResults();
 }
 
+function updateBarcodeBox(event, product) {
+  const data = activeRetailer();
+  const value = Math.max(0, Math.floor(Number(event.target.value) || 0));
+  data.barcodeReady[product.id] = value;
+  saveState();
+  const rowTotal = document.querySelector(`[data-barcode-total="${product.id}"]`);
+  if (rowTotal) rowTotal.textContent = fmt(value * product.point);
+  updatePlanPoTotals();
+  renderResults();
+}
+
 function updatePlanPoTotals() {
   const data = activeRetailer();
-  const total = planPoProducts.reduce((sum, product) => sum + (Number(data.planPO?.[product.id]) || 0) * product.point, 0);
+  const total = getPlanPoTotal(data);
+  const barcode = getBarcodeTotals(data);
+  const barcodeTotal = barcode.focus + barcode.a + barcode.b + barcode.c;
   setText("planPoTotal", fmt(total));
+  setText("barcodeReadyTotal", fmt(barcodeTotal));
+  setText("combinedPlanPo", fmt(total));
+  setText("combinedBarcode", fmt(barcodeTotal));
+  setText("combinedQ4Total", fmt(total + barcodeTotal));
   const groupMap = { focus: "GROUP A PRODUK FOKUS", a: "OTHER GROUP A", b: "OTHER GROUP B", c: "OTHER GROUP C" };
   document.querySelectorAll("#planPoRows .po-group-row").forEach(row => {
     const group = Object.keys(groupMap).find(key => groupMap[key] === row.cells[0]?.textContent);
     if (group) row.cells[1].textContent = fmt(planPoProducts.filter(product => product.group === group).reduce((sum, product) => sum + (Number(data.planPO?.[product.id]) || 0) * product.point, 0));
   });
+  document.querySelectorAll("[data-barcode-group-total]").forEach(cell => {
+    const group = cell.dataset.barcodeGroupTotal;
+    cell.textContent = fmt(barcodeReadyProducts.filter(item => item.group === group).reduce((sum, item) => sum + (Number(data.barcodeReady?.[item.id]) || 0) * item.point, 0));
+  });
 }
 
 function calculate(data) {
   applyPlanPo(data);
+  const barcode = getBarcodeTotals(data);
   const focus = [
-    Number(data.qAmbition) || 0, Number(data.qCouncil) || 0, Number(data.qNativo) || 0,
-    Number(data.qVayego) || 0, Number(data.qPrevicur) || 0
+    (Number(data.qAmbition) || 0) + barcode.ambition,
+    Number(data.qCouncil) || 0,
+    (Number(data.qNativo) || 0) + barcode.nativo,
+    (Number(data.qVayego) || 0) + barcode.vayego,
+    Number(data.qPrevicur) || 0
   ];
   const baseline = [
     Number(data.baseAmbition) || 0, Number(data.baseCouncil) || 0, Number(data.baseNativo) || 0,
@@ -211,9 +281,9 @@ function calculate(data) {
   }
 
   const multiplier = tier === "Tier 3" ? 5 : tier === "Tier 2" ? 4 : tier === "Tier 1" ? 3 : 1;
-  const groupA = focusTotal + (Number(data.groupAOther) || 0);
-  const groupB = Number(data.groupB) || 0;
-  const groupC = Number(data.groupC) || 0;
+  const groupA = focusTotal + (Number(data.groupAOther) || 0) + barcode.a;
+  const groupB = (Number(data.groupB) || 0) + barcode.b;
+  const groupC = (Number(data.groupC) || 0) + barcode.c;
   const allBrand = groupA + groupB + groupC;
   const target = Number(data.target) || 0;
   const targetAchieved = target > 0 && allBrand >= target;
@@ -294,6 +364,7 @@ function renderResults() {
   setText("compensation", rupiah(result.compensation));
   setText("coupons", `${fmt(result.coupons)} lembar`);
   setText("reboundTotal", `${fmt(result.rebound)} poin`);
+  setText("bonusPointQ4", `${fmt(result.finalBonus, 2)} poin`);
   setText("fyAllBrand", fmt(result.allBrand));
   setText("fyBonus", `${fmt(result.fyBonus)} poin`);
   setText("fyRebound", `${fmt(result.rebound)} poin`);
@@ -363,21 +434,22 @@ function exportCurrent() {
     ["Target Q4", r.target], ["Total poin fokus", r.focusTotal], ["Growth fokus", r.growth === null ? "Tanpa baseline" : r.growth],
     ["Segmen", r.segment], ["Non-minus", r.nonMinus ? "Memenuhi" : "Minus Growth"],
     ["Tambah produk", r.newProduct ? "Memenuhi" : "Wajib tambah produk"], ["Tier", r.tier], ["Multiplier", r.multiplier],
-    ["Group A", r.groupA], ["Group B", r.groupB], ["Group C", r.groupC], ["All-brand Q4", r.allBrand],
+    ["Group A", r.groupA], ["Group B", r.groupB], ["Group C", r.groupC], ["All-brand Q4 (PLAN PO + BARCODE READY)", r.allBrand], ["PLAN PO total", getPlanPoTotal(data)], ["BARCODE READY total (editable)", (() => { const b = getBarcodeTotals(data); return b.focus + b.a + b.b + b.c; })()],
     ["Status target", r.targetAchieved ? "Achieve" : "Belum"], ["Bonus standar", r.standardBonus],
     ["Bonus akhir", r.finalBonus], ["Tambahan multiplier", r.extraBonus], ["Top Retailer", r.eligibleTop ? "Eligible" : "Tidak"],
     ["Perwakilan gathering", r.gathering], ["Kompensasi gathering batal", r.compensation],
-    ["Kupon undian", r.coupons], ["Poin rebound tambahan", r.rebound], ["Bonus point FY 2026", r.fyBonus], ["Total point 2026", r.totalPoint2026],
+    ["Kupon undian", r.coupons], ["Total Rebound Point", r.rebound], ["Bonus Point FY 2026", r.fyBonus], ["Total point 2026", r.totalPoint2026],
     ["PLAN PO - Ambition 1 LT (BOX)", data.planPO.ambition1], ["PLAN PO - Ambition 500 ML (BOX)", data.planPO.ambition500],
     ["PLAN PO - Folicur WP 250 GR (BOX)", data.planPO.folicur250], ["PLAN PO - Antracol 1 KG (BOX)", data.planPO.antracol1k],
-    ["PLAN PO - Antracol 500 GR (BOX)", data.planPO.antracol500], ["PLAN PO - Antracol 250 GR (BOX)", data.planPO.antracol250]
+    ["PLAN PO - Antracol 500 GR (BOX)", data.planPO.antracol500], ["PLAN PO - Antracol 250 GR (BOX)", data.planPO.antracol250],
+    ...barcodeReadyProducts.map(item => [`BARCODE READY - ${item.product} (BOX)`, data.barcodeReady[item.id]])
   ];
   downloadCsv("simulasi-retailer-q4-2026.csv", rows);
   setText("feedback", "Hasil skenario berhasil diekspor.");
 }
 
 function exportSummary() {
-  const rows = [["Nama retailer", "ID", "Target Q4", "All-brand Q4", "Ach. target", "Tier fokus", "Bonus Q4", "Bonus FY 2026", "Rebound", "Total point 2026", "Top Retailer"]];
+  const rows = [["Nama retailer", "ID", "Target Q4", "All-brand Q4", "Ach. target", "Tier fokus", "Bonus Point Q4", "Bonus FY 2026", "Rebound", "Total point 2026", "Top Retailer"]];
   state.retailers.forEach(data => {
     const r = calculate(data);
     rows.push([data.name, data.id, r.target, r.allBrand, r.targetRatio ?? "", r.tier, r.finalBonus, r.fyBonus, r.rebound, r.totalPoint2026, r.eligibleTop ? "Eligible" : "Tidak"]);

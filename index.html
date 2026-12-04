@@ -32,7 +32,7 @@
       <div class="workspace-head">
         <div>
           <h2>Simulasi poin Q4 2026</h2>
-          <p>Masukkan estimasi poin transaksi Q4. Data profil, target, baseline, dan status transaksi Q1-Q3 dikunci mengikuti workbook.</p>
+          <p>Ubah estimasi BOX pada PLAN PO dan BARCODE READY. Data profil, target, baseline, dan status transaksi Q1-Q3 dikunci mengikuti workbook.</p>
         </div>
       </div>
 
@@ -62,13 +62,19 @@
                 <tfoot><tr><th colspan="3">TOTAL PLAN PO</th><th id="planPoTotal">14.100</th></tr></tfoot>
               </table>
             </div>
-            <p class="table-note">Hanya kolom BOX yang dapat diubah. POINT per BOX dikunci. Total produk otomatis dialokasikan ke Group A, B, dan C untuk simulasi.</p>
+            <p class="table-note">PLAN PO dan BARCODE READY: kolom BOX dapat diubah. POINT per BOX tetap dikunci. Total dan subtotal grup dihitung otomatis.</p>
             <div class="table-wrap po-table-wrap barcode-table-wrap">
-              <table class="po-table" aria-label="Barcode Ready sebagai data referensi tetap">
-                <thead><tr><th colspan="4">BARCODE READY · DATA TETAP / REFERENSI</th></tr><tr><th>PRODUCT</th><th>BOX</th><th>POINT</th><th>TOTAL</th></tr></thead>
+              <table class="po-table" aria-label="Barcode Ready Q4 yang dapat diedit">
+                <thead><tr><th colspan="4">BARCODE READY · INPUT EDITABLE</th></tr><tr><th>PRODUCT</th><th>BOX</th><th>POINT</th><th>TOTAL</th></tr></thead>
                 <tbody id="barcodeRows"></tbody>
-                <tfoot><tr><th colspan="3">TOTAL BARCODE READY</th><th>13.780</th></tr></tfoot>
+                <tfoot><tr><th colspan="3">TOTAL BARCODE READY</th><th id="barcodeReadyTotal">13.780</th></tr></tfoot>
               </table>
+            </div>
+            <div class="po-combined-summary" aria-live="polite">
+              <div><span>PLAN PO Q4 · editable</span><strong id="combinedPlanPo">14.100</strong></div>
+              <div><span>BARCODE READY · editable</span><strong id="combinedBarcode">13.780</strong></div>
+              <div class="po-combined-total"><span>TOTAL POIN Q4 · GABUNGAN</span><strong id="combinedQ4Total">27.880</strong></div>
+              <p>Seluruh perhitungan menggunakan gabungan PLAN PO dan BARCODE READY. Ubah BOX pada kedua tabel untuk memperbarui simulasi.</p>
             </div>
           </section>
 
@@ -151,9 +157,10 @@
           <section class="result-block fy-summary-block">
             <h3>Ringkasan poin FY 2026</h3>
             <div class="metric-line"><span>Total point all produk</span><strong id="fyAllBrand">0</strong></div>
+            <div class="metric-line"><span>Bonus Point Q4 · Loyalty setelah multiplier</span><strong id="bonusPointQ4">0 poin</strong></div>
             <div class="metric-line"><span>Bonus point FY 2026 · 50%</span><strong id="fyBonus">0</strong></div>
             <div class="metric-line"><span>Total rebound point</span><strong id="fyRebound">0</strong></div>
-            <div class="metric-line total-line"><span>Total point 2026</span><strong id="totalPoint2026">0</strong></div>
+            <div class="metric-line total-line"><span>Total Point 2026</span><strong id="totalPoint2026">0</strong></div>
           </section>
 
           <section class="result-block">
