@@ -1,9 +1,10 @@
 const STORAGE_KEY = "retailer-q4-fy26-v2";
 
 const planPoProducts = [
-  { id: "ambition1", group: "focus", product: "AMBITION 1 LT", boxes: 300, point: 12, field: "qAmbition" },
-  { id: "ambition500", group: "focus", product: "AMBITION 500 ML", boxes: 300, point: 10, field: "qAmbition" },
-  { id: "folicur250", group: "a", product: "FOLICUR WP 250 GR", boxes: 20, point: 60, field: "groupAOther" },
+  { id: "ambition1", group: "focus", product: "AMBITION 1 LT", boxes: 205, point: 12, field: "qAmbition" },
+  { id: "ambition500", group: "focus", product: "AMBITION 500 ML", boxes: 205, point: 10, field: "qAmbition" },
+  { id: "nativo50", group: "focus", product: "NATIVO 50 GR", boxes: 20, point: 70, field: "qNativo" },
+  { id: "folicur250", group: "a", product: "FOLICUR WP 250 GR", boxes: 50, point: 60, field: "groupAOther" },
   { id: "antracol1k", group: "c", product: "ANTRACOL 1 KG", boxes: 400, point: 12, field: "groupC" },
   { id: "antracol500", group: "c", product: "ANTRACOL 500 GR", boxes: 100, point: 10, field: "groupC" },
   { id: "antracol250", group: "c", product: "ANTRACOL 250 GR", boxes: 50, point: 10, field: "groupC" }
@@ -12,7 +13,7 @@ const planPoProducts = [
 const barcodeReadyProducts = [
   { id: "ambition1", group: "focus", product: "AMBITION 1 LT", boxes: 175, point: 12, field: "qAmbition" },
   { id: "ambition500", group: "focus", product: "AMBITION 500 ML", boxes: 225, point: 10, field: "qAmbition" },
-  { id: "nativo50", group: "focus", product: "NATIVO 50 GR", boxes: 35, point: 70, field: "qNativo" },
+  { id: "nativo50", group: "focus", product: "NATIVO 50 GR", boxes: 15, point: 70, field: "qNativo" },
   { id: "vayego100", group: "focus", product: "VAYEGO 100 ML", boxes: 2, point: 90, field: "qVayego" },
   { id: "decis500", group: "a", product: "DECIS 500 ML", boxes: 10, point: 30, field: "groupAOther" },
   { id: "decis250", group: "a", product: "DECIS 250 ML", boxes: 10, point: 30, field: "groupAOther" },
@@ -24,9 +25,9 @@ const barcodeReadyProducts = [
   { id: "buldok100", group: "b", product: "BULDOK 100 ML", boxes: 5, point: 30, field: "groupB" },
   { id: "trivia200", group: "b", product: "TRIVIA 200 WP", boxes: 15, point: 40, field: "groupB" },
   { id: "ethrel100", group: "b", product: "ETHREL 100 ML", boxes: 10, point: 40, field: "groupB" },
-  { id: "antracol1k", group: "c", product: "ANTRACOL 1 KG", boxes: 100, point: 12, field: "groupC" },
+  { id: "antracol1k", group: "c", product: "ANTRACOL 1 KG", boxes: 160, point: 12, field: "groupC" },
   { id: "antracol500", group: "c", product: "ANTRACOL 500 GR", boxes: 90, point: 10, field: "groupC" },
-  { id: "antracol250", group: "c", product: "ANTRACOL 250 GR", boxes: 30, point: 10, field: "groupC" }
+  { id: "antracol250", group: "c", product: "ANTRACOL 250 GR", boxes: 55, point: 10, field: "groupC" }
 ];
 const defaultBarcodeBoxes = Object.fromEntries(barcodeReadyProducts.map(item => [item.id, item.boxes]));
 
@@ -85,7 +86,14 @@ function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (saved && Array.isArray(saved.retailers) && saved.retailers.length) {
-      saved.retailers = saved.retailers.map(item => ({ ...item, planPO: item.planPO || Object.fromEntries(planPoProducts.map(product => [product.id, 0])), barcodeReady: { ...defaultBarcodeBoxes, ...(item.barcodeReady || {}) } }));
+      saved.retailers = saved.retailers.map(item => {
+        const planPO = { ...Object.fromEntries(planPoProducts.map(product => [product.id, 0])), ...(item.planPO || {}) };
+        const barcodeReady = { ...defaultBarcodeBoxes, ...(item.barcodeReady || {}) };
+        // Update untouched v5 defaults while preserving retailer-specific edits.
+        if (barcodeReady.nativo50 === 35) barcodeReady.nativo50 = 15;
+        if (barcodeReady.antracol1k === 100) barcodeReady.antracol1k = 60;
+        return { ...item, planPO, barcodeReady };
+      });
       return saved;
     }
   } catch (error) {
@@ -115,12 +123,12 @@ function rupiah(value) {
 }
 
 function applyPlanPo(data) {
-  const totals = { qAmbition: 0, groupAOther: 0, groupB: 0, groupC: 0 };
+  const totals = { qAmbition: 0, qNativo: 0, groupAOther: 0, groupB: 0, groupC: 0 };
   planPoProducts.forEach(product => {
     const boxes = Math.max(0, Number(data.planPO?.[product.id]) || 0);
     totals[product.field] += boxes * product.point;
   });
-  Object.assign(data, totals, { qCouncil: 0, qNativo: 0, qVayego: 0, qPrevicur: 0 });
+  Object.assign(data, totals, { qCouncil: 0, qVayego: 0, qPrevicur: 0 });
   return totals;
 }
 
@@ -366,41 +374,20 @@ function renderResults() {
   setText("reboundTotal", `${fmt(result.rebound)} poin`);
   setText("bonusPointQ4", `${fmt(result.finalBonus, 2)} poin`);
   setText("fyAllBrand", fmt(result.allBrand));
+  setText("summaryAllBrand", fmt(result.allBrand));
   setText("fyBonus", `${fmt(result.fyBonus)} poin`);
   setText("fyRebound", `${fmt(result.rebound)} poin`);
   setText("totalPoint2026", `${fmt(result.totalPoint2026)} poin`);
+  setText("summaryBonusQ4", `${fmt(result.finalBonus, 2)} poin`);
+  setText("summaryFyBonus", `${fmt(result.fyBonus)} poin`);
+  setText("summaryRebound", `${fmt(result.rebound)} poin`);
+  setText("summaryTotalPoint2026", `${fmt(result.totalPoint2026)} poin`);
   renderSummary();
 }
 
 function renderSummary() {
-  const results = state.retailers.map(data => ({ data, result: calculate(data) }));
-  const totalAllBrand = results.reduce((sum, item) => sum + item.result.allBrand, 0);
-  const totalBonus = results.reduce((sum, item) => sum + item.result.totalPoint2026, 0);
-  const eligible = results.filter(item => item.result.eligibleTop).length;
-  setText("summaryCount", fmt(results.length));
-  setText("summaryAllBrand", fmt(totalAllBrand));
-  setText("summaryBonus", `${fmt(totalBonus, 2)} poin`);
-  setText("summaryEligible", fmt(eligible));
-  const body = document.getElementById("summaryRows");
-  body.replaceChildren();
-  results.forEach(({ data, result }) => {
-    const row = document.createElement("tr");
-    const values = [
-      data.name || data.id || "Nama belum diisi",
-      fmt(result.target),
-      fmt(result.allBrand),
-      result.target > 0 ? `${fmt((result.targetRatio || 0) * 100, 1)}%` : "Tanpa target",
-      result.tier,
-      `${fmt(result.totalPoint2026, 2)} poin`,
-      result.eligibleTop ? "Eligible" : "Tidak"
-    ];
-    values.forEach(value => {
-      const cell = document.createElement("td");
-      cell.textContent = value;
-      row.append(cell);
-    });
-    body.append(row);
-  });
+  const data = activeRetailer();
+  setText("summaryRetailerName", data.name || data.id || "Nama belum diisi");
 }
 
 function updateField(event) {
@@ -449,12 +436,11 @@ function exportCurrent() {
 }
 
 function exportSummary() {
-  const rows = [["Nama retailer", "ID", "Target Q4", "All-brand Q4", "Ach. target", "Tier fokus", "Bonus Point Q4", "Bonus FY 2026", "Rebound", "Total point 2026", "Top Retailer"]];
-  state.retailers.forEach(data => {
-    const r = calculate(data);
-    rows.push([data.name, data.id, r.target, r.allBrand, r.targetRatio ?? "", r.tier, r.finalBonus, r.fyBonus, r.rebound, r.totalPoint2026, r.eligibleTop ? "Eligible" : "Tidak"]);
-  });
-  downloadCsv("ringkasan-retailer-q4-2026.csv", rows);
+  const data = activeRetailer();
+  const r = calculate(data);
+  const rows = [["Retailer", "Total Point All Produk", "Bonus Point Q4", "Bonus Point FY 2026", "Total Rebound Point", "Total Point 2026"],
+    [data.name || data.id || "Nama belum diisi", r.allBrand, r.finalBonus, r.fyBonus, r.rebound, r.totalPoint2026]];
+  downloadCsv("ringkasan-cv-andhini-duta-petani-fy2026.csv", rows);
 }
 
 function switchView(name) {

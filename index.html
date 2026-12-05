@@ -156,7 +156,7 @@
 
           <section class="result-block fy-summary-block">
             <h3>Ringkasan poin FY 2026</h3>
-            <div class="metric-line"><span>Total point all produk</span><strong id="fyAllBrand">0</strong></div>
+            <div class="metric-line all-product-total"><span>Total Point All Produk</span><strong id="fyAllBrand">0</strong></div>
             <div class="metric-line"><span>Bonus Point Q4 · Loyalty setelah multiplier</span><strong id="bonusPointQ4">0 poin</strong></div>
             <div class="metric-line"><span>Bonus point FY 2026 · 50%</span><strong id="fyBonus">0</strong></div>
             <div class="metric-line"><span>Total rebound point</span><strong id="fyRebound">0</strong></div>
@@ -184,22 +184,17 @@
 
     <section id="view-ringkasan" class="view" hidden>
       <div class="workspace-head">
-        <div><h2>Ringkasan skenario</h2><p>Akumulasi seluruh skenario R1 yang tersimpan pada browser ini.</p></div>
+        <div><h2>Ringkasan Skenario CV Andhini Duta Petani</h2><p id="summaryRetailerName">CV Andhini Duta Petani</p></div>
         <button id="summaryExportButton" class="button button-primary" type="button">Ekspor ringkasan (CSV)</button>
       </div>
       <div class="summary-lead">
-        <div><span>Total skenario</span><strong id="summaryCount">0</strong></div>
-        <div><span>All-brand Q4</span><strong id="summaryAllBrand">0</strong></div>
-        <div><span>Total point 2026</span><strong id="summaryBonus">0</strong></div>
-        <div><span>Penerima Top Retailer</span><strong id="summaryEligible">0</strong></div>
+        <div class="all-product-total"><span>Total Point All Produk</span><strong id="summaryAllBrand">0</strong></div>
+        <div><span>Bonus Point Q4 · Loyalty setelah multiplier</span><strong id="summaryBonusQ4">0 poin</strong></div>
+        <div><span>Bonus Point FY 2026</span><strong id="summaryFyBonus">0 poin</strong></div>
+        <div><span>Total Rebound Point</span><strong id="summaryRebound">0 poin</strong></div>
+        <div class="summary-total"><span>Total Point 2026</span><strong id="summaryTotalPoint2026">0 poin</strong></div>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Retailer</th><th>Target Q4</th><th>All-brand Q4</th><th>Ach. target</th><th>Tier fokus</th><th>Total point 2026</th><th>Top Retailer</th></tr></thead>
-          <tbody id="summaryRows"></tbody>
-        </table>
-      </div>
-      <p class="table-note">Ringkasan hanya menghitung skenario R1 yang dibuat di aplikasi ini. Data tidak dikirim ke server.</p>
+      <p class="table-note">Angka pada ringkasan ini mengikuti kartu Ringkasan Poin FY 2026 untuk retailer yang sedang dipilih.</p>
     </section>
 
     <section id="view-aturan" class="view" hidden>
