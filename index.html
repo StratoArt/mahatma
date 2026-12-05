@@ -36,22 +36,55 @@
         </div>
       </div>
 
-      <div class="retailer-strip">
-        <label class="field compact-field">
-          <span>Pilih skenario retailer</span>
-          <select id="retailerSelect" aria-label="Pilih skenario retailer"></select>
-        </label>
-        <div class="retailer-actions">
-          <button id="renameButton" class="button button-quiet" type="button">Ubah nama skenario</button>
-          <button id="deleteButton" class="button button-danger" type="button">Hapus skenario</button>
+      <section class="panel retailer-overview">
+        <div class="panel-heading"><div><span class="section-index">01</span><h3>Profil & target retailer</h3></div><span class="panel-note">Data terkunci dari workbook</span></div>
+        <div class="form-grid two">
+          <label class="field"><span>ID pelanggan</span><input data-field="id" type="text" readonly aria-readonly="true" placeholder="Masukkan ID"></label>
+          <label class="field"><span>Nama toko</span><input data-field="name" type="text" readonly aria-readonly="true" placeholder="Masukkan nama toko"></label>
+          <label class="field"><span>Squad</span><input data-field="squad" type="text" readonly aria-readonly="true" placeholder="Contoh: Squad East Java"></label>
+          <label class="field"><span>Teritori</span><input data-field="territory" type="text" readonly aria-readonly="true" placeholder="Contoh: CP - Kediri"></label>
+          <label class="field"><span>FY 2025 all-brand (poin)</span><input data-field="fy25" type="number" readonly aria-readonly="true" min="0" step="any"></label>
+          <label class="field"><span>Target Q4 (poin)</span><input data-field="target" type="number" readonly aria-readonly="true" min="0" step="any"></label>
+          <label class="field"><span>Multiplier target (TM)</span><input data-field="tm" type="number" readonly aria-readonly="true" min="0" step="any"></label>
+          <label class="field"><span>Point YTD September 2026</span><input data-field="ytd" type="number" readonly aria-readonly="true" min="0" step="any"></label>
         </div>
-      </div>
+      </section>
+      <section class="panel retailer-overview">
+        <div class="panel-heading"><div><span class="section-index">02</span><h3>Baseline produk fokus Q4 2025</h3></div><span class="panel-note">Data terkunci dari workbook</span></div>
+        <div class="form-grid two">
+          <label class="field"><span>Ambition</span><input data-field="baseAmbition" type="number" readonly aria-readonly="true" min="0" step="any"></label>
+          <label class="field"><span>Council Complete</span><input data-field="baseCouncil" type="number" readonly aria-readonly="true" min="0" step="any"></label>
+          <label class="field"><span>Nativo</span><input data-field="baseNativo" type="number" readonly aria-readonly="true" min="0" step="any"></label>
+          <label class="field"><span>Vayego</span><input data-field="baseVayego" type="number" readonly aria-readonly="true" min="0" step="any"></label>
+          <label class="field"><span>Previcur N</span><input data-field="basePrevicur" type="number" readonly aria-readonly="true" min="0" step="any"></label>
+        </div>
+      </section>
+      <section class="panel retailer-overview">
+        <div class="panel-heading"><div><span class="section-index">03</span><h3>Status transaksi Q1-Q3 2026</h3></div><span class="panel-note">Status eligibility dari workbook</span></div>
+        <p class="panel-help">Status transaksi Q1-Q3 2026 mengikuti workbook dan tidak dapat diubah pada simulasi.</p>
+        <div class="status-grid">
+          <label class="field"><span>Ambition</span><select data-field="rebAmbition" disabled aria-disabled="true"><option>Eligible Rebound</option><option>Sudah Transaksi</option></select></label>
+          <label class="field"><span>Council Complete</span><select data-field="rebCouncil" disabled aria-disabled="true"><option>Eligible Rebound</option><option>Sudah Transaksi</option></select></label>
+          <label class="field"><span>Nativo</span><select data-field="rebNativo" disabled aria-disabled="true"><option>Eligible Rebound</option><option>Sudah Transaksi</option></select></label>
+          <label class="field"><span>Vayego</span><select data-field="rebVayego" disabled aria-disabled="true"><option>Eligible Rebound</option><option>Sudah Transaksi</option></select></label>
+          <label class="field"><span>Previcur N</span><select data-field="rebPrevicur" disabled aria-disabled="true"><option>Eligible Rebound</option><option>Sudah Transaksi</option></select></label>
+        </div>
+      </section>
+      <section class="panel retailer-overview">
+        <div class="panel-heading"><div><span class="section-index">04</span><h3>Status kelayakan Top Retailer</h3></div></div>
+        <div class="eligibility-line"><strong id="topStatus">Tidak eligible</strong><span id="topThreshold">Ambang 6.000 poin</span></div>
+        <div class="form-grid two">
+          <div class="metric-line"><span>Perwakilan gathering</span><strong id="gathering">0 orang</strong></div>
+          <div class="metric-line"><span>Kompensasi bila batal</span><strong id="compensation">Rp0</strong></div>
+          <div class="metric-line"><span>Kupon undian</span><strong id="coupons">0 lembar</strong></div>
+        </div>
+      </section>
 
       <div class="sim-grid">
         <div class="input-column">
           <section class="panel focus-panel">
             <div class="panel-heading">
-              <div><span class="section-index">01</span><h3>Input utama poin Q4 2026</h3></div>
+              <div><span class="section-index">04</span><h3>Input utama poin Q4 2026</h3></div>
               <span class="input-flag">INPUT SALES</span>
             </div>
             <p class="panel-help">Ubah jumlah BOX pada tabel PLAN PO. Poin per BOX mengikuti daftar produk, sedangkan total poin dan hasil simulasi dihitung otomatis.</p>
@@ -59,7 +92,7 @@
               <table class="po-table" aria-label="Plan PO Q4 yang dapat diedit">
                 <thead><tr><th colspan="4">PLAN PO Q4 · INPUT EDITABLE</th></tr><tr><th>PRODUCT</th><th>BOX</th><th>POINT</th><th>TOTAL</th></tr></thead>
                 <tbody id="planPoRows"></tbody>
-                <tfoot><tr><th colspan="3">TOTAL PLAN PO</th><th id="planPoTotal">14.100</th></tr></tfoot>
+                <tfoot><tr><th colspan="3">TOTAL PLAN PO</th><th id="planPoTotal">13.410</th></tr></tfoot>
               </table>
             </div>
             <p class="table-note">PLAN PO dan BARCODE READY: kolom BOX dapat diubah. POINT per BOX tetap dikunci. Total dan subtotal grup dihitung otomatis.</p>
@@ -67,63 +100,16 @@
               <table class="po-table" aria-label="Barcode Ready Q4 yang dapat diedit">
                 <thead><tr><th colspan="4">BARCODE READY · INPUT EDITABLE</th></tr><tr><th>PRODUCT</th><th>BOX</th><th>POINT</th><th>TOTAL</th></tr></thead>
                 <tbody id="barcodeRows"></tbody>
-                <tfoot><tr><th colspan="3">TOTAL BARCODE READY</th><th id="barcodeReadyTotal">13.780</th></tr></tfoot>
+                <tfoot><tr><th colspan="3">TOTAL BARCODE READY</th><th id="barcodeReadyTotal">13.350</th></tr></tfoot>
               </table>
             </div>
             <div class="po-combined-summary" aria-live="polite">
-              <div><span>PLAN PO Q4 · editable</span><strong id="combinedPlanPo">14.100</strong></div>
-              <div><span>BARCODE READY · editable</span><strong id="combinedBarcode">13.780</strong></div>
-              <div class="po-combined-total"><span>TOTAL POIN Q4 · GABUNGAN</span><strong id="combinedQ4Total">27.880</strong></div>
+              <div><span>PLAN PO Q4 · editable</span><strong id="combinedPlanPo">13.410</strong></div>
+              <div><span>BARCODE READY · editable</span><strong id="combinedBarcode">13.350</strong></div>
+              <div class="po-combined-total"><span>TOTAL POIN Q4 · GABUNGAN</span><strong id="combinedQ4Total">26.760</strong></div>
               <p>Seluruh perhitungan menggunakan gabungan PLAN PO dan BARCODE READY. Ubah BOX pada kedua tabel untuk memperbarui simulasi.</p>
             </div>
           </section>
-
-          <section class="panel">
-            <div class="panel-heading">
-              <div><span class="section-index">02</span><h3>Profil & target</h3></div>
-              <span class="panel-note">Data terkunci dari workbook</span>
-            </div>
-            <div class="form-grid two">
-              <label class="field"><span>ID pelanggan</span><input data-field="id" type="text" readonly aria-readonly="true" placeholder="Masukkan ID"></label>
-              <label class="field"><span>Nama toko</span><input data-field="name" type="text" readonly aria-readonly="true" placeholder="Masukkan nama toko"></label>
-              <label class="field"><span>Squad</span><input data-field="squad" type="text" readonly aria-readonly="true" placeholder="Contoh: Squad East Java"></label>
-              <label class="field"><span>Teritori</span><input data-field="territory" type="text" readonly aria-readonly="true" placeholder="Contoh: CP - Kediri"></label>
-              <label class="field"><span>FY 2025 all-brand (poin)</span><input data-field="fy25" type="number" readonly aria-readonly="true" min="0" step="any"></label>
-              <label class="field"><span>Target Q4 (poin)</span><input data-field="target" type="number" readonly aria-readonly="true" min="0" step="any"></label>
-              <label class="field"><span>Multiplier target (TM)</span><input data-field="tm" type="number" readonly aria-readonly="true" min="0" step="any"></label>
-              <label class="field"><span>Point YTD September 2026</span><input data-field="ytd" type="number" readonly aria-readonly="true" min="0" step="any"></label>
-            </div>
-          </section>
-
-          <section class="panel">
-            <div class="panel-heading">
-              <div><span class="section-index">03</span><h3>Baseline produk fokus Q4 2025</h3></div>
-              <span class="panel-note">Data terkunci dari workbook</span>
-            </div>
-            <div class="form-grid two">
-              <label class="field"><span>Ambition</span><input data-field="baseAmbition" type="number" readonly aria-readonly="true" min="0" step="any"></label>
-              <label class="field"><span>Council Complete</span><input data-field="baseCouncil" type="number" readonly aria-readonly="true" min="0" step="any"></label>
-              <label class="field"><span>Nativo</span><input data-field="baseNativo" type="number" readonly aria-readonly="true" min="0" step="any"></label>
-              <label class="field"><span>Vayego</span><input data-field="baseVayego" type="number" readonly aria-readonly="true" min="0" step="any"></label>
-              <label class="field"><span>Previcur N</span><input data-field="basePrevicur" type="number" readonly aria-readonly="true" min="0" step="any"></label>
-            </div>
-          </section>
-
-          <section class="panel">
-            <div class="panel-heading">
-              <div><span class="section-index">04</span><h3>Status transaksi Q1-Q3 2026</h3></div>
-              <span class="panel-note">Data terkunci dari workbook</span>
-            </div>
-            <p class="panel-help">Status transaksi Q1-Q3 2026 mengikuti workbook dan tidak dapat diubah pada simulasi.</p>
-            <div class="status-grid">
-              <label class="field"><span>Ambition</span><select data-field="rebAmbition" disabled aria-disabled="true"><option>Eligible Rebound</option><option>Sudah Transaksi</option></select></label>
-              <label class="field"><span>Council Complete</span><select data-field="rebCouncil" disabled aria-disabled="true"><option>Eligible Rebound</option><option>Sudah Transaksi</option></select></label>
-              <label class="field"><span>Nativo</span><select data-field="rebNativo" disabled aria-disabled="true"><option>Eligible Rebound</option><option>Sudah Transaksi</option></select></label>
-              <label class="field"><span>Vayego</span><select data-field="rebVayego" disabled aria-disabled="true"><option>Eligible Rebound</option><option>Sudah Transaksi</option></select></label>
-              <label class="field"><span>Previcur N</span><select data-field="rebPrevicur" disabled aria-disabled="true"><option>Eligible Rebound</option><option>Sudah Transaksi</option></select></label>
-            </div>
-          </section>
-
 
         </div>
 
@@ -134,6 +120,7 @@
             <span class="hero-unit">poin transaksi</span>
             <div class="target-track"><div id="targetProgress" class="target-fill"></div></div>
             <div class="target-foot"><span id="targetPercent">0% dari target</span><span id="targetGap">Target belum diisi</span></div>
+            <div class="hero-total-line"><span>Total Point 2026</span><strong id="heroTotalPoint2026">0 poin</strong></div>
           </section>
 
           <section class="result-block">
@@ -161,14 +148,6 @@
             <div class="metric-line"><span>Bonus point FY 2026 · 50%</span><strong id="fyBonus">0</strong></div>
             <div class="metric-line"><span>Total rebound point</span><strong id="fyRebound">0</strong></div>
             <div class="metric-line total-line"><span>Total Point 2026</span><strong id="totalPoint2026">0</strong></div>
-          </section>
-
-          <section class="result-block">
-            <h3>Top Retailer</h3>
-            <div class="eligibility-line"><strong id="topStatus">Tidak eligible</strong><span id="topThreshold">Ambang 6.000 poin</span></div>
-            <div class="metric-line"><span>Perwakilan gathering</span><strong id="gathering">0 orang</strong></div>
-            <div class="metric-line"><span>Kompensasi bila batal</span><strong id="compensation">Rp0</strong></div>
-            <div class="metric-line"><span>Kupon undian</span><strong id="coupons">0 lembar</strong></div>
           </section>
 
           <section class="result-block rebound-block">
