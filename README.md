@@ -13,7 +13,7 @@ Web app statis untuk simulasi retailer Q4. Buka `index.html` melalui browser. Da
 - Angka default revisi v6: PLAN PO 13.410 + BARCODE READY 13.350 = total gabungan 26.760 poin.
 
 ## Ringkasan FY 2026
-- Bonus point FY 2026 = total point all produk × 25% jika pencapaian target 100%–109%, × 50% jika mencapai minimal 110%, dan 0% jika di bawah 100%.
+- Bonus point FY 2026 = total point all produk × 25% jika pencapaian terhadap FY 2025 all-brand 100%–109%, × 50% jika mencapai minimal 110%, dan 0% jika di bawah 100%.
 - Total rebound point = jumlah rebound Ambition, Council Complete, Nativo, Vayego, dan Previcur N.
 - Total point 2026 = all-brand Q4 + bonus loyalty Q4 setelah multiplier + bonus point FY 2026 sesuai pencapaian target + total rebound point.
 
@@ -34,4 +34,4 @@ Model tier dan bonus Q4 mengikuti model R1 yang telah digunakan pada versi sebel
 - Kartu pilih skenario dihapus; profil/target, baseline, status transaksi, dan kelayakan Top Retailer ditempatkan di atas input PLAN PO dan BARCODE READY.
 - Total Point 2026 tampil di kartu Simulasi All-brand Q4.
 - Total Point 2026 = All-brand Q4 + Bonus Point Q4 (loyalty setelah multiplier, satu kali) + Bonus Point FY 2026 + Total Rebound Point.
-- Bonus Point FY 2026 mengikuti pencapaian target: 100%–109% × 25% dari Total Point All Produk; minimal 110% × 50%; kurang dari 100% × 0%.
+- Bonus Point FY 2026 mengikuti pencapaian terhadap FY 2025 all-brand: 100%–109% × 25% dari Total Point All Produk; minimal 110% × 50%; kurang dari 100% × 0%. Target Q4/H2 tidak menjadi pembagi bonus FY.

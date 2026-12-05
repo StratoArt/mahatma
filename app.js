@@ -313,14 +313,16 @@ function calculate(data) {
     ["rebVayego", focus[3]], ["rebPrevicur", focus[4]]
   ].reduce((sum, [key, points]) => sum + (data[key] === "Eligible Rebound" ? points : 0), 0);
 
-  const fyBonusRate = targetRatio >= 1.1 ? 0.5 : targetRatio >= 1 ? 0.25 : 0;
+  const fyBase = Number(data.fy25) || 0;
+  const fyAchievementRatio = fyBase > 0 ? allBrand / fyBase : null;
+  const fyBonusRate = fyAchievementRatio >= 1.1 ? 0.5 : fyAchievementRatio >= 1 ? 0.25 : 0;
   const fyBonus = allBrand * fyBonusRate;
   const totalPoint2026 = allBrand + finalBonus + fyBonus + rebound;
 
   return {
     focusTotal, baselineTotal, baselineCount, qCount, growth, segment, nonMinus, newProduct,
     tier, multiplier, groupA, groupB, groupC, allBrand, target, targetAchieved, targetRatio,
-    standardBonus, finalBonus, extraBonus: finalBonus - standardBonus, eligibleTop, fyBonusRate, fyBonus, totalPoint2026,
+    standardBonus, finalBonus, extraBonus: finalBonus - standardBonus, eligibleTop, fyAchievementRatio, fyBonusRate, fyBonus, totalPoint2026,
     gathering, compensation, coupons, rebound
   };
 }
@@ -370,6 +372,7 @@ function renderResults() {
   setText("summaryAllBrand", fmt(result.allBrand));
   setText("fyBonus", `${fmt(result.fyBonus)} poin`);
   setText("fyBonusLabel", `Bonus Point FY 2026 · ${fmt(result.fyBonusRate * 100)}%`);
+  setText("fyBonusRuleNote", `Dasar pencapaian: FY 2025 all-brand ${fmt(Number(data.fy25) || 0)} poin. 100%–109%: 25%; mulai 110%: 50%; di bawah 100%: 0%.`);
   setText("fyRebound", `${fmt(result.rebound)} poin`);
   setText("totalPoint2026", `${fmt(result.totalPoint2026)} poin`);
   setText("summaryBonusQ4", `${fmt(result.finalBonus, 2)} poin`);
