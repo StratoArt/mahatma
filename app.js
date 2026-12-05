@@ -313,13 +313,14 @@ function calculate(data) {
     ["rebVayego", focus[3]], ["rebPrevicur", focus[4]]
   ].reduce((sum, [key, points]) => sum + (data[key] === "Eligible Rebound" ? points : 0), 0);
 
-  const fyBonus = allBrand * 0.5;
+  const fyBonusRate = targetRatio >= 1.1 ? 0.5 : targetRatio >= 1 ? 0.25 : 0;
+  const fyBonus = allBrand * fyBonusRate;
   const totalPoint2026 = allBrand + finalBonus + fyBonus + rebound;
 
   return {
     focusTotal, baselineTotal, baselineCount, qCount, growth, segment, nonMinus, newProduct,
     tier, multiplier, groupA, groupB, groupC, allBrand, target, targetAchieved, targetRatio,
-    standardBonus, finalBonus, extraBonus: finalBonus - standardBonus, eligibleTop, fyBonus, totalPoint2026,
+    standardBonus, finalBonus, extraBonus: finalBonus - standardBonus, eligibleTop, fyBonusRate, fyBonus, totalPoint2026,
     gathering, compensation, coupons, rebound
   };
 }
@@ -368,10 +369,12 @@ function renderResults() {
   setText("fyAllBrand", fmt(result.allBrand));
   setText("summaryAllBrand", fmt(result.allBrand));
   setText("fyBonus", `${fmt(result.fyBonus)} poin`);
+  setText("fyBonusLabel", `Bonus Point FY 2026 · ${fmt(result.fyBonusRate * 100)}%`);
   setText("fyRebound", `${fmt(result.rebound)} poin`);
   setText("totalPoint2026", `${fmt(result.totalPoint2026)} poin`);
   setText("summaryBonusQ4", `${fmt(result.finalBonus, 2)} poin`);
   setText("summaryFyBonus", `${fmt(result.fyBonus)} poin`);
+  setText("summaryFyBonusLabel", `Bonus Point FY 2026 · ${fmt(result.fyBonusRate * 100)}%`);
   setText("summaryRebound", `${fmt(result.rebound)} poin`);
   setText("summaryTotalPoint2026", `${fmt(result.totalPoint2026)} poin`);
   renderSummary();
@@ -416,7 +419,7 @@ function exportCurrent() {
     ["Status target", r.targetAchieved ? "Achieve" : "Belum"], ["Bonus standar", r.standardBonus],
     ["Bonus akhir", r.finalBonus], ["Tambahan multiplier", r.extraBonus], ["Top Retailer", r.eligibleTop ? "Eligible" : "Tidak"],
     ["Perwakilan gathering", r.gathering], ["Kompensasi gathering batal", r.compensation],
-    ["Kupon undian", r.coupons], ["Total Rebound Point", r.rebound], ["Bonus Point FY 2026", r.fyBonus], ["Total point 2026", r.totalPoint2026],
+    ["Kupon undian", r.coupons], ["Total Rebound Point", r.rebound], ["Bonus Point FY 2026 rate", `${fmt(r.fyBonusRate * 100)}%`], ["Bonus Point FY 2026", r.fyBonus], ["Total point 2026", r.totalPoint2026],
     ["PLAN PO - Ambition 1 LT (BOX)", data.planPO.ambition1], ["PLAN PO - Ambition 500 ML (BOX)", data.planPO.ambition500],
     ["PLAN PO - Folicur WP 250 GR (BOX)", data.planPO.folicur250], ["PLAN PO - Antracol 1 KG (BOX)", data.planPO.antracol1k],
     ["PLAN PO - Antracol 500 GR (BOX)", data.planPO.antracol500], ["PLAN PO - Antracol 250 GR (BOX)", data.planPO.antracol250],
@@ -429,8 +432,8 @@ function exportCurrent() {
 function exportSummary() {
   const data = activeRetailer();
   const r = calculate(data);
-  const rows = [["Retailer", "Total Point All Produk", "Bonus Point Q4", "Bonus Point FY 2026", "Total Rebound Point", "Total Point 2026"],
-    [data.name || data.id || "Nama belum diisi", r.allBrand, r.finalBonus, r.fyBonus, r.rebound, r.totalPoint2026]];
+  const rows = [["Retailer", "Total Point All Produk", "Bonus Point Q4", "Bonus Point FY 2026 rate", "Bonus Point FY 2026", "Total Rebound Point", "Total Point 2026"],
+    [data.name || data.id || "Nama belum diisi", r.allBrand, r.finalBonus, `${fmt(r.fyBonusRate * 100)}%`, r.fyBonus, r.rebound, r.totalPoint2026]];
   downloadCsv("ringkasan-cv-andhini-duta-petani-fy2026.csv", rows);
 }
 

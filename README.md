@@ -13,9 +13,9 @@ Web app statis untuk simulasi retailer Q4. Buka `index.html` melalui browser. Da
 - Angka default revisi v6: PLAN PO 13.410 + BARCODE READY 13.350 = total gabungan 26.760 poin.
 
 ## Ringkasan FY 2026
-- Bonus point FY 2026 = total point all produk (all-brand Q4) × 50%.
+- Bonus point FY 2026 = total point all produk × 25% jika pencapaian target 100%–109%, × 50% jika mencapai minimal 110%, dan 0% jika di bawah 100%.
 - Total rebound point = jumlah rebound Ambition, Council Complete, Nativo, Vayego, dan Previcur N.
-- Total point 2026 = all-brand Q4 + bonus loyalty Q4 setelah multiplier + bonus point FY 2026 + total rebound point.
+- Total point 2026 = all-brand Q4 + bonus loyalty Q4 setelah multiplier + bonus point FY 2026 sesuai pencapaian target + total rebound point.
 
 ## Catatan
 Model tier dan bonus Q4 mengikuti model R1 yang telah digunakan pada versi sebelumnya. Nativo 50 GR bernilai 70 poin per BOX, mengikuti tabel BARCODE READY pada source v5. Kuantitas default PLAN PO dan BARCODE READY mengikuti revisi terakhir.
@@ -25,12 +25,13 @@ Model tier dan bonus Q4 mengikuti model R1 yang telah digunakan pada versi sebel
 - Kolom BOX pada PLAN PO dan BARCODE READY dapat diedit per skenario retailer.
 - POINT per BOX tetap terkunci; TOTAL dan subtotal dihitung otomatis.
 - Perubahan BARCODE READY tersimpan di browser (localStorage) dan ikut memengaruhi poin fokus, tier, bonus loyalty, all-brand, bonus FY 2026, rebound, dan kelayakan Top Retailer.
-- Total Point 2026 = Bonus Point Q4 (Bonus Loyalty Q4 setelah multiplier, satu kali) + Bonus Point FY 2026 (50% dari total all-brand) + Total Rebound Point.
+- Total Point 2026 v5 = Bonus Point Q4 (Bonus Loyalty Q4 setelah multiplier, satu kali) + Bonus Point FY 2026 + Total Rebound Point.
 - Data BARCODE READY v5 berjumlah 13.780 poin sebelum revisi kuantitas v6.
 
-## Versi 7
+## Versi 8
 - PLAN PO default: AMBITION 1 LT 205 BOX, AMBITION 500 ML 205 BOX, NATIVO 50 GR 20 BOX (70 poin/BOX); jumlah Antracol tetap.
 - BARCODE READY default: NATIVO 50 GR 15 BOX, ANTRACOL 1 KG 160 BOX, ANTRACOL 250 GR 55 BOX.
 - Kartu pilih skenario dihapus; profil/target, baseline, status transaksi, dan kelayakan Top Retailer ditempatkan di atas input PLAN PO dan BARCODE READY.
 - Total Point 2026 tampil di kartu Simulasi All-brand Q4.
 - Total Point 2026 = All-brand Q4 + Bonus Point Q4 (loyalty setelah multiplier, satu kali) + Bonus Point FY 2026 + Total Rebound Point.
+- Bonus Point FY 2026 mengikuti pencapaian target: 100%–109% × 25% dari Total Point All Produk; minimal 110% × 50%; kurang dari 100% × 0%.
